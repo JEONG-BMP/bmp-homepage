@@ -110,7 +110,7 @@ html[data-lang="cn"] p,html[data-lang="cn"] h1 span,html[data-lang="cn"] h2,html
 
 /* ===== 히어로 ===== */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate;background:var(--navy-deep)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(46% 62% at 74% 48%,rgba(201,169,90,.15),transparent 70%),radial-gradient(60% 70% at 70% 40%,#102c45,transparent 72%),radial-gradient(40% 50% at 12% 100%,rgba(255,255,255,.045),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(46% 62% at 74% 48%,rgba(70,135,190,.06),transparent 70%),radial-gradient(60% 70% at 70% 40%,#0d2236,transparent 72%),radial-gradient(40% 50% at 12% 100%,rgba(70,135,190,.06),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:96px 96px;-webkit-mask-image:radial-gradient(70% 80% at 72% 50%,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 72% 50%,#000,transparent 75%)}
 .hs{position:absolute;right:clamp(8px,3.5vw,96px);top:50%;width:clamp(300px,40vw,760px);aspect-ratio:1;margin-top:calc(clamp(300px,40vw,760px)*-.52);z-index:-1;transform:translate3d(var(--mx,0px),var(--my,0px),0);transition:transform .5s ease-out;pointer-events:none}
 .hs>svg{width:100%;height:100%;overflow:visible;animation:flt 8s ease-in-out infinite}
@@ -120,7 +120,7 @@ html[data-lang="cn"] p,html[data-lang="cn"] h1 span,html[data-lang="cn"] h2,html
 .hs .orbit{transform-origin:300px 300px;animation:spin 90s linear infinite}
 .hs .sat{animation:sig 4.8s ease-in-out infinite}
 .hs .s2{animation-delay:1.6s}.hs .s3{animation-delay:3.2s}
-.hs-logo{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 50px rgba(201,169,90,.45));animation:flt2 8s ease-in-out infinite}
+.hs-logo{position:absolute;left:50%;top:50%;width:36%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 20px rgba(201,169,90,.07));animation:flt2 8s ease-in-out infinite}
 @keyframes flt{0%,100%{transform:translateY(-8px)}50%{transform:translateY(10px)}}
 @keyframes flt2{0%,100%{transform:translate(-50%,calc(-50% - 8px))}50%{transform:translate(-50%,calc(-50% + 10px))}}
 @keyframes flow{to{stroke-dashoffset:-52}}
@@ -690,9 +690,9 @@ html[data-lang="cn"] .ct-qr{display:block}
 <section class="hero" id="hero">
   <div class="hs" id="hs" aria-hidden="true">
     <svg viewBox="0 0 600 600" fill="none">
-      <g stroke="#C9A95A"><circle cx="300" cy="300" r="128" stroke-opacity=".2"/><circle cx="300" cy="300" r="205" stroke-opacity=".13"/><circle class="orbit" cx="300" cy="300" r="282" stroke-opacity=".28" stroke-dasharray="1 11" stroke-linecap="round" stroke-width="1.6"/></g>
+      <g stroke="#C9A95A"><circle cx="300" cy="300" r="128" stroke-opacity=".2"/><circle cx="300" cy="300" r="205" stroke-opacity=".13"/><circle class="orbit" cx="300" cy="300" r="282" stroke="#9DB7D1" stroke-opacity=".38" stroke-dasharray="1 11" stroke-linecap="round" stroke-width="1.6"/></g>
       <path id="route" d="M155 155A205 205 0 0 1 445 445" stroke="#E3C583" stroke-width="3" stroke-linecap="round"/>
-      <path class="arc" d="M445 445A205 205 0 0 1 155 155" stroke="#C9A95A" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="arc" d="M445 445A205 205 0 0 1 155 155" stroke="#9DB7D1" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>
       <circle class="mv" r="6" fill="#fff"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
       <g><circle class="rp" cx="155" cy="155" r="12"/><circle class="rp r2" cx="155" cy="155" r="12"/><circle class="rp r3" cx="155" cy="155" r="12"/><circle class="rp" cx="445" cy="445" r="12"/><circle class="rp r2" cx="445" cy="445" r="12"/><circle class="rp r3" cx="445" cy="445" r="12"/></g>
       <g fill="#C9A95A"><circle cx="155" cy="155" r="13"/><circle cx="445" cy="445" r="13"/></g>
@@ -1708,31 +1708,48 @@ form.addEventListener('submit', e=>{
   location.href = 'mailto:jeong@bmpartners.kr?subject='+encodeURIComponent(d.f_subject+' '+type+' - '+f.get('company'))+'&body='+encodeURIComponent(body);
   toast.className = 'toast'; toast.textContent = d.f_ok;
 });
-/* 자석 스크롤(PC): 아래로 내리다 멈췄을 때 다음 페이지 상단이 가까우면 상단에 맞춤 */
+/* 자석 스크롤(PC): 스크롤이 멈추면 가까운 페이지 상단에 맞춤 (위·아래 모두) */
 (()=>{
-  const RANGE = 0.35; // 화면 높이의 35% 안으로 들어오면 붙음 (키우면 자석이 강해짐)
-  const WAIT = 140;   // 스크롤이 멈췄다고 보는 시간(ms)
+  const NEAR = 0.35; // 다가갈 때: 화면 높이의 35% 안이면 당겨줌
+  const OVER = 0.20; // 지나쳤을 때: 화면 높이의 20% 안이면 되돌림
+  const WAIT = 140;  // 스크롤이 멈췄다고 보는 시간(ms)
   const mq = window.matchMedia('(min-width:1151px) and (hover:hover) and (pointer:fine)');
-  const pages = [...document.querySelectorAll('main > section:not(#hero), .about-b')];
-  let last = window.scrollY, down = false, held = false, moved = false, timer;
-  function snap(){
-    if(held || !mq.matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const pages = [...document.querySelectorAll('main > section, .about-b')];
+  let last = window.scrollY, dir = 0, from = null, held = false, moved = false, timer;
+  function snap(start){
+    if(!mq.matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    const y = window.scrollY, h = window.innerHeight;
+    // 맨 아래(푸터)까지 내려간 경우에는 되돌리지 않음
+    if(dir > 0 && y >= document.documentElement.scrollHeight - h - 2) return;
+    let best = null;
     for(const p of pages){
       const top = p.getBoundingClientRect().top;
-      // 아직 지나치지 않은 페이지에만 적용: 위로 되돌리지 않으므로 계속 내려갈 수 있음
-      if(top > 1 && top <= window.innerHeight*RANGE){ window.scrollBy({top, behavior:'smooth'}); return; }
+      const ahead = top*dir;                       // +: 아직 앞에 있음, -: 지나침
+      const crossed = (top + y - start)*dir > 2;   // 이번 스크롤을 시작할 때는 앞에 있었음
+      // 페이지 상단에서 출발해 벗어나는 중이면 되돌리지 않으므로 갇히지 않음
+      const near = ahead > 1 && ahead <= h*NEAR;
+      const over = ahead < -1 && -ahead <= h*OVER && crossed;
+      if((near || over) && (best === null || Math.abs(top) < Math.abs(best))) best = top;
     }
+    if(best !== null) window.scrollBy({top: best, behavior:'smooth'});
   }
-  function wait(){ clearTimeout(timer); if(down) timer = setTimeout(snap, WAIT); }
+  function settle(){
+    if(held) return;
+    const start = from; from = null;
+    if(start !== null) snap(start);
+  }
+  function wait(){ clearTimeout(timer); timer = setTimeout(settle, WAIT); }
   window.addEventListener('scroll', ()=>{
     const y = window.scrollY;
-    if(y !== last) down = y > last;
+    if(y === last) return;
+    if(from === null) from = last;
+    dir = y > last ? 1 : -1;
     last = y; if(held) moved = true;
     wait();
   }, {passive:true});
   window.addEventListener('mousedown', ()=>{ held = true; moved = false; clearTimeout(timer); });
-  window.addEventListener('mouseup', ()=>{ held = false; if(moved) wait(); });
+  window.addEventListener('mouseup', ()=>{ held = false; if(moved || from !== null) wait(); });
 })();
 </script>
 </body>
