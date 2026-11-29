@@ -144,15 +144,16 @@ html[data-lang="en"] .hero h1{font-size:clamp(2.2rem,min(4.6vw,10svh),5rem)}
 .btn.o{border:1px solid rgba(255,255,255,.4)}
 .btn.o:hover{background:rgba(255,255,255,.1)}
 .hero-foot{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.1)}
-.hero-foot .wrap{display:flex;align-items:stretch;justify-content:space-between}
+.hero-foot .wrap{display:flex;align-items:stretch;justify-content:center}
 .phs{display:flex}
-.ph{display:flex;align-items:center;gap:1rem;padding:1.3rem 2.4rem 1.3rem 0;font-size:.86rem}
+.ph{display:flex;align-items:center;gap:1rem;padding:1.3rem 2.4rem;font-size:.86rem}
 .ph+.ph{padding-left:2.4rem;border-left:1px solid rgba(255,255,255,.1)}
 .ph b{font-size:.72rem;letter-spacing:.2em;color:var(--gold);font-weight:800}
 .ph em{font-style:normal;font-weight:600}
 .ph.nx b{color:#8793A4}.ph.nx em{color:#C4CDD8}
-.scroll{font-size:.68rem;letter-spacing:.3em;color:#8793A4;display:flex;align-items:center;gap:.9rem}
-.scroll i{width:44px;height:1px;background:linear-gradient(90deg,#8793A4,transparent)}
+.scroll{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.66rem;line-height:1;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:#A9B4C2;pointer-events:none}
+.scroll i{width:9px;height:9px;border:solid var(--gold-light);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);animation:scrollcue 1.8s ease-in-out infinite}
+@keyframes scrollcue{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(2px) rotate(45deg)}}
 
 /* ===== 01 경험 · 숫자 ===== */
 .about{background:linear-gradient(180deg,var(--paper),var(--cream));padding:var(--sp) 0;overflow:hidden}
@@ -648,6 +649,7 @@ html[data-lang="cn"] .ct-qr{display:block}
   .links{margin-top:2rem}
   .info img{height:2rem}
 }
+@media (min-width:621px) and (max-width:1150px){.ph,.ph+.ph{padding-left:1.2rem;padding-right:1.2rem}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -711,13 +713,13 @@ html[data-lang="cn"] .ct-qr{display:block}
     </div>
   </div>
   <div class="hero-foot">
+    <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
     <div class="wrap">
       <div class="phs">
         <div class="ph"><b>BASE</b><em data-i18n="foot_base">제주특별자치도 제주시</em></div>
         <div class="ph nx"><b>NEXT</b><em data-i18n="foot_next">BMP China · 2026년 12월 설립 예정</em></div>
         <div class="ph nx nx2"><b>NETWORK</b><em data-i18n="foot_net">한국 · 중국 · 미국 · 인도 · 러시아</em></div>
       </div>
-      <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
     </div>
   </div>
 </section>
@@ -1706,6 +1708,32 @@ form.addEventListener('submit', e=>{
   location.href = 'mailto:jeong@bmpartners.kr?subject='+encodeURIComponent(d.f_subject+' '+type+' - '+f.get('company'))+'&body='+encodeURIComponent(body);
   toast.className = 'toast'; toast.textContent = d.f_ok;
 });
+/* 자석 스크롤(PC): 아래로 내리다 멈췄을 때 다음 페이지 상단이 가까우면 상단에 맞춤 */
+(()=>{
+  const RANGE = 0.35; // 화면 높이의 35% 안으로 들어오면 붙음 (키우면 자석이 강해짐)
+  const WAIT = 140;   // 스크롤이 멈췄다고 보는 시간(ms)
+  const mq = window.matchMedia('(min-width:1151px) and (hover:hover) and (pointer:fine)');
+  const pages = [...document.querySelectorAll('main > section:not(#hero), .about-b')];
+  let last = window.scrollY, down = false, held = false, moved = false, timer;
+  function snap(){
+    if(held || !mq.matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    for(const p of pages){
+      const top = p.getBoundingClientRect().top;
+      // 아직 지나치지 않은 페이지에만 적용: 위로 되돌리지 않으므로 계속 내려갈 수 있음
+      if(top > 1 && top <= window.innerHeight*RANGE){ window.scrollBy({top, behavior:'smooth'}); return; }
+    }
+  }
+  function wait(){ clearTimeout(timer); if(down) timer = setTimeout(snap, WAIT); }
+  window.addEventListener('scroll', ()=>{
+    const y = window.scrollY;
+    if(y !== last) down = y > last;
+    last = y; if(held) moved = true;
+    wait();
+  }, {passive:true});
+  window.addEventListener('mousedown', ()=>{ held = true; moved = false; clearTimeout(timer); });
+  window.addEventListener('mouseup', ()=>{ held = false; if(moved) wait(); });
+})();
 </script>
 </body>
 </html>
