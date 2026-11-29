@@ -464,6 +464,190 @@ html[data-lang="cn"] .ct-qr{display:block}
   .js .rv{opacity:1;transform:none}
   .stairs .p{stroke-dashoffset:0}.stairs .ah{opacity:1}
 }
+
+/* ===== 회사소개: 2단 구성 (경험·숫자 / 인사말·프로필) ===== */
+.about{padding:0}
+.about-a{padding:var(--sp) 0 0}
+.about-b{padding:clamp(48px,6vw,96px) 0 var(--sp)}
+.num-grid .bio{margin-top:1.6rem;max-width:42rem;font-size:1.05rem;line-height:1.95;color:var(--ink-mute)}
+.about .stats{margin-top:clamp(36px,4vw,56px);gap:0;background:#fff;border-radius:1.5rem;box-shadow:0 18px 50px rgba(10,27,43,.07)}
+.about .stat{border:0;display:flex;align-items:center;gap:1.5rem;padding:1.8rem 2.4rem;min-width:0}
+.about .stat+.stat{border-left:1px solid var(--line)}
+.about .stat .l{margin:0;font-size:.98rem}
+.story{margin-top:2rem;gap:1.3rem;align-items:stretch}
+@media (min-width:1001px){.story{grid-template-columns:1.15fr 1fr}}
+.greeting{margin-top:0;display:flex;flex-direction:column;justify-content:space-between}
+.greeting-text::before{content:"“";display:block;height:3.4rem;font-size:5.4rem;line-height:1;color:var(--gold)}
+.pf{display:flex;flex-direction:column;justify-content:center;background:#fff;border-radius:1.8rem;padding:clamp(24px,2.8vw,52px);box-shadow:0 18px 50px rgba(10,27,43,.07)}
+.pf .profile{border-top:0}
+.pf .prow:first-child{padding-top:0}
+.pf .prow:last-child{padding-bottom:0;border-bottom:0}
+@media (max-width:1000px){
+  .about .stat{flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.4rem 1.2rem}
+}
+@media (max-width:620px){
+  .about .stats{grid-template-columns:minmax(0,1fr)}
+  .about .stat{display:grid;grid-template-columns:5.6rem minmax(0,1fr);align-items:center;gap:1rem;padding:1.2rem 1.4rem}
+  .about .stat+.stat{border-left:0;border-top:1px solid var(--line)}
+  .pf .prow{grid-template-columns:minmax(0,1fr);gap:.25rem}
+}
+
+/* =====================================================================
+   PC 화면: 섹션 하나가 화면 하나(100svh)를 채우도록 구성
+   글자·간격을 모두 rem으로 두고, 기준 글자 크기를 화면 크기에 연동
+   (1920×960 → 16px, 1920×1080 → 17.5px, 최소 13px)
+   ===================================================================== */
+@media (min-width:1151px){
+  html{font-size:clamp(13px,calc(25% + min(1.25vh,.7vw)),22px)}
+  :root{--wrap:90rem;--gutter:3.5rem;--hd:4.5rem}
+  .wrap{width:100%}
+  .hd .wrap{max-width:var(--wrap)}
+  .logo-img{height:2.15rem}
+  .nav{gap:2.3rem;font-size:.95rem}
+
+  .about-a,.about-b,.track,.business,.portfolio,.network,.values,.contact{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hd) + 1.25rem) 0 2rem}
+
+  .sec-title{font-size:2.85rem}
+  .sec-lead{margin-top:.75rem;font-size:1.22rem}
+  .sec-sub{font-size:1rem}
+
+  /* 첫 화면 */
+  .hero h1{margin-top:1.2rem;font-size:min(4.3rem,3.9vw)}
+  html[data-lang="en"] .hero h1{font-size:min(4rem,3.6vw)}
+  .eyebrow{font-size:.82rem}
+  .hero .lead{margin-top:1.3rem;max-width:34rem;font-size:1.08rem}
+  .chips{margin-top:1.5rem;max-width:40rem}
+  .chip{font-size:.84rem}
+  .hero-btns{margin-top:1.9rem}
+  .btn{padding:.85rem 1.7rem}
+  .hero>.wrap{padding-bottom:6rem}
+  .hs{width:min(37rem,40vw);margin-top:calc(min(37rem,40vw)*-.52);right:max(2rem,calc((100vw - var(--wrap))/2 + 2rem))}
+  .ph{padding-top:1.1rem;padding-bottom:1.1rem}
+
+  /* 01 회사소개 ① 경험·숫자 */
+  .num-grid{gap:4.5rem;grid-template-columns:1fr 1fr}
+  .num-grid .sec-title{font-size:3.9rem}
+  .num-grid .sec-lead{margin-top:1.1rem;font-size:1.45rem}
+  .num-grid .bio{margin-top:1.4rem;font-size:1.14rem;line-height:2}
+  html[data-lang="en"] .num-grid .bio{font-size:1.04rem;line-height:1.85}
+  .stairs{max-width:42rem}
+  .about .stats{margin-top:3.4rem}
+  .about .stat{padding:2.2rem 2.8rem;gap:1.8rem}
+  .stat .n{font-size:4.8rem}
+  .about .stat .l{font-size:1.12rem;color:var(--navy)}
+  /* 01 회사소개 ② 인사말·프로필 */
+  .about-b{background:#EDEAE1}
+  .story{margin-top:2.4rem;min-height:33rem}
+  .greeting{padding:3.4rem 4rem;border-radius:1.8rem 1.8rem 6rem 1.8rem}
+  .greeting-text{font-size:1.5rem;line-height:1.95}
+  html[data-lang="en"] .greeting-text{font-size:1.38rem;line-height:1.85}
+  .greeting-sign{margin-top:2.4rem}
+  .greeting-sign img{height:3.2rem}
+  .greeting-sign b{font-size:1.15rem}
+  .greeting-sign span{font-size:.95rem}
+  .pf{padding:2.8rem 3.2rem}
+  .pf .profile{height:100%;display:flex;flex-direction:column}
+  .pf .prow{flex:1;align-content:center;padding:1rem 0;grid-template-columns:8.5rem minmax(0,1fr)}
+  .prow dt{font-size:.95rem}
+  .prow dd{font-size:1.1rem}
+
+  /* 02 풀패키지 서비스 */
+  .track-grid{align-items:center;gap:6rem}
+  .sticky{position:static}
+  .track .sec-title{font-size:3.6rem}
+  .track .sec-lead{margin-top:1.4rem;font-size:1.4rem}
+  .track .sec-sub{margin-top:1rem;font-size:1.05rem}
+  .steps li{padding:1.55rem 0;grid-template-columns:4.4rem 1fr;align-items:center}
+  .steps .no{width:3rem;height:3rem;font-size:.92rem}
+  .steps h3{font-size:1.35rem;margin-bottom:.1rem}
+  .steps p{font-size:1rem}
+  .track .ghost{width:min(60rem,44vw)}
+
+  /* 03 사업영역 */
+  .tabs{margin-top:1.8rem}
+  .tab{padding:.6rem 1.35rem;font-size:.9rem}
+  .benefits{margin-top:1.5rem;gap:1.1rem}
+  .bf{min-height:17rem;padding:1.9rem 2rem 2rem;gap:1rem;border-radius:1.5rem}
+  .bf .ic{width:3.4rem;height:3.4rem;border-radius:1rem}
+  .bf .ic svg{width:1.65rem;height:1.65rem}
+  .bf .no{font-size:2.2rem}
+  .bf h3{font-size:1.45rem;margin-bottom:.35rem}
+  .bf p{font-size:1rem}
+  .hx{margin-top:1.5rem;min-height:35.1rem;padding:1.25rem;border-radius:1.8rem;display:flex;flex-direction:column;justify-content:center}
+  .hx-stage{width:100%;max-width:41rem}
+  .hx-desc{min-height:4.5rem}
+
+  /* 04 포트폴리오: 5개 사업을 한 줄에 */
+  .portfolio .wrap{max-width:100rem}
+  .cards{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:1rem;margin-top:1.8rem}
+  .card,.card.wide{grid-column:span 1;grid-row:span 3;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-rows:subgrid;border-radius:1.4rem}
+  .vis,.card.wide .vis{position:relative;grid-column:1;grid-row:auto;height:12rem;min-height:0;padding:3.2rem 1rem 0}
+  .card.wide .vis svg{position:static;width:100%;height:100%}
+  .tag{left:1rem;right:1rem;top:1rem;max-width:calc(100% - 2rem);font-size:.75rem;padding:.28rem .75rem}
+  .c-head,.card.wide .c-head{grid-column:1;padding:.9rem 1.25rem 1.1rem}
+  .c-head .no{margin-bottom:.25rem}
+  .card h3{font-size:1.3rem}
+  .card .o{margin-top:.45rem;font-size:.95rem;line-height:1.65}
+  .card dl,.card.wide dl{grid-column:1;margin:0 1.25rem;padding-bottom:.7rem}
+  .card dt{padding-top:.75rem;font-size:.81rem}
+  .card dd{margin-bottom:.75rem;font-size:.93rem;line-height:1.62}
+  html[data-lang="en"] .vis,html[data-lang="en"] .card.wide .vis{height:8.6rem;padding-top:2.9rem}
+  html[data-lang="en"] .card h3{font-size:1.18rem}
+  html[data-lang="en"] .card .o,html[data-lang="en"] .card dd{font-size:.88rem;line-height:1.55}
+  html[data-lang="en"] .card dt{padding-top:.55rem}
+  html[data-lang="en"] .card dd{margin-bottom:.55rem}
+
+  /* 05 글로벌 네트워크 */
+  .gn{margin-top:2.6rem;column-gap:3rem}
+  .nl+.nl::before{left:-1.5rem}
+  .nl-head{padding-bottom:1.1rem}
+  .nl-head .no{font-size:2.5rem}
+  .nl-head .mini,.al-country{font-size:.81rem}
+  .nl-head .mini{margin-top:.8rem}
+  .nl-head h3{font-size:1.35rem}
+  .al-row{padding:.95rem 0;min-height:5.7rem}
+  .al-name{font-size:1rem}
+  .nl-note{padding:.9rem 0 1.2rem}
+  .th{aspect-ratio:auto;height:9rem;border-radius:1.2rem 1.2rem 3rem 1.2rem}
+  .th svg{width:auto;height:54%}
+
+  /* 06 가치 */
+  .val-grid{grid-template-columns:.75fr 1.6fr;gap:4rem}
+  .values .sec-title{font-size:3.8rem}
+  .vq{margin-top:1.8rem;max-width:none;font-size:1.45rem}
+  .pills{margin-top:0;gap:1.2rem}
+  .pill{min-height:35rem;border-radius:20rem;padding:3.6rem 1rem}
+  .pill:nth-child(2){margin-top:2.4rem}
+  .pill:nth-child(3){margin-top:4.8rem}
+  .pill:nth-child(4){margin-top:7.2rem}
+  .pill svg{width:4.2rem;height:4.2rem}
+  .pill h3{font-size:1.45rem}
+  html[data-lang="en"] .pill h3{font-size:1.2rem}
+  .values .ghost{width:min(70rem,56vw)}
+
+  /* 07 문의 */
+  .ct-grid{margin-top:2.2rem;gap:4rem;align-items:stretch}
+  form .r{grid-template-columns:8.6rem minmax(0,1fr);padding:.95rem 0}
+  .fi,select,textarea{padding:.75rem .9rem;font-size:.95rem}
+  select{padding-right:2.6rem}
+  textarea{min-height:9.5rem}
+  .agree{margin-top:1.3rem}
+  .send{padding:.9rem 3.2rem}
+  .loc{align-self:stretch;border-radius:.5rem .5rem 5rem .5rem}
+  .map{flex:1 0 14rem;height:auto}
+  .loc-body{padding:1.8rem 2.4rem 2.2rem}
+  .email{font-size:1.65rem}
+  .findus{padding:.55rem 1.25rem}
+  .ct-qr{width:8.5rem;margin-top:1.2rem;border-radius:.8rem}
+  html[data-lang="cn"] .map{flex-basis:9rem}
+  .contact .ghost{width:min(40rem,34vw)}
+
+  /* 푸터 */
+  .ft{padding:4rem 0 2.2rem}
+  .big{font-size:3.8rem}
+  .links{margin-top:2rem}
+  .info img{height:2rem}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -540,17 +724,14 @@ html[data-lang="cn"] .ct-qr{display:block}
 
 <!-- ===== 01 EXPERIENCE ===== -->
 <section class="about light" id="about">
-  <div class="wrap">
-    <div class="num-grid">
-      <div>
-        <h2 class="sec-title rv"><b>30 Years</b><br>of Experience</h2>
-        <p data-i18n="about_title" class="sec-lead rv" style="--d:.08s">30년 중국 경험을 비즈니스의 현장으로</p>
-        <div class="stats">
-          <div class="stat rv"><div class="n"><span class="counter" data-target="30">30</span><small>+</small></div><span data-i18n="sb1" class="l">년 중국 현장 경험</span></div>
-          <div class="stat rv" style="--d:.08s"><div class="n"><span class="counter" data-target="6">6</span></div><span data-i18n="sb2" class="l">사업영역</span></div>
-          <div class="stat rv" style="--d:.16s"><div class="n"><span class="counter" data-target="5">5</span></div><span data-i18n="sb3" class="l">개국 글로벌 네트워크<br>한국·중국·미국·인도·러시아</span></div>
+  <div class="about-a">
+    <div class="wrap">
+      <div class="num-grid">
+        <div>
+          <h2 class="sec-title rv"><b>30 Years</b><br>of Experience</h2>
+          <p data-i18n="about_title" class="sec-lead rv" style="--d:.08s">30년 중국 경험을 비즈니스의 현장으로</p>
+          <p data-i18n="about_p1" class="bio rv" style="--d:.14s">bmp 대표는 베이징대학을 졸업하고 스타트업, 한국 대기업, 중국 2차전지 설비업체에서 HRM·HRIS·경영전략 직무를 담당하며 30년간 중국을 경험한 지역전문가입니다. 베이징현대자동차 1st 벤더 경영, LGE 투자 프로젝트, 대기업 ERP HR컨설팅, 2차전지 양극재 생산라인 EPC 등 굵직한 현장 경험을 바탕으로 고객의 요구에 최적화된 솔루션을 제시합니다.</p>
         </div>
-      </div>
       <svg class="stairs rv" viewBox="0 0 560 380" aria-hidden="true">
         <defs>
           <linearGradient id="st1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#E9E6DC"/></linearGradient>
@@ -569,24 +750,35 @@ html[data-lang="cn"] .ct-qr{display:block}
         <path class="p" d="M30 236C100 236 120 190 190 170S280 110 350 94 450 52 512 34" fill="none" stroke="#C9A95A" stroke-width="5" stroke-linecap="round"/>
         <path class="ah" d="M496 22L522 30L506 52" fill="none" stroke="#C9A95A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
+      </div>
+        <div class="stats">
+          <div class="stat rv"><div class="n"><span class="counter" data-target="30">30</span><small>+</small></div><span data-i18n="sb1" class="l">년 중국 현장 경험</span></div>
+          <div class="stat rv" style="--d:.08s"><div class="n"><span class="counter" data-target="6">6</span></div><span data-i18n="sb2" class="l">사업영역</span></div>
+          <div class="stat rv" style="--d:.16s"><div class="n"><span class="counter" data-target="5">5</span></div><span data-i18n="sb3" class="l">개국 글로벌 네트워크<br>한국·중국·미국·인도·러시아</span></div>
+        </div>
     </div>
-
-    <div class="story">
-      <p data-i18n="about_p1" class="bio rv">bmp 대표는 베이징대학을 졸업하고 스타트업, 한국 대기업, 중국 2차전지 설비업체에서 HRM·HRIS·경영전략 직무를 담당하며 30년간 중국을 경험한 지역전문가입니다. 베이징현대자동차 1st 벤더 경영, LGE 투자 프로젝트, 대기업 ERP HR컨설팅, 2차전지 양극재 생산라인 EPC 등 굵직한 현장 경험을 바탕으로 고객의 요구에 최적화된 솔루션을 제시합니다.</p>
-      <dl class="profile rv" style="--d:.1s">
+  </div>
+  <div class="about-b">
+    <div class="wrap">
+      <h2 class="sec-title rv"><b>CEO</b> Message</h2>
+      <p data-i18n="ceo_lead" class="sec-lead rv" style="--d:.08s">bmp 비엠파트너스 대표 인사말</p>
+      <div class="story">
+    <div class="greeting rv">
+      <p data-i18n="greet_text" class="greeting-text">안녕하십니까, bmp 비엠파트너스를 찾아주셔서 감사합니다.<br>저희는 30년간 한국과 중국 현장을 오가며 쌓은 경험을 바탕으로, 컨설팅부터 유통·무역까지 고객사의 성장에 필요한 실행력을 제공합니다. 신뢰를 최우선 가치로 삼아, 앞으로도 고객과 함께 성장하는 파트너가 되겠습니다.</p>
+      <div class="greeting-sign">
+        <img src="data:image/png;base64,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" alt="bmp">
+        <span><b data-i18n="rep_name">정현우</b><em data-i18n="greet_role">비엠파트너스 대표</em></span>
+      </div>
+    </div>
+        <div class="pf rv" style="--d:.1s">
+      <dl class="profile">
         <div class="prow"><dt data-i18n="p_rep">대표</dt><dd data-i18n="rep_name">정현우</dd></div>
         <div class="prow"><dt data-i18n="p_biz">사업분야</dt><dd data-i18n="p_biz_v">컨설팅 · 에이전시 · 투자 · 소싱 · 유통 · 무역</dd></div>
         <div class="prow"><dt data-i18n="p_ptn">파트너십</dt><dd data-i18n="p_ptn_v">법률행정지원 파트너 3개사 · 협력 파트너 7개사(한국·중국·미국) · BMP China(설립 예정)</dd></div>
         <div class="prow"><dt data-i18n="p_loc">소재지</dt><dd data-i18n="ct_addr">제주특별자치도 제주시 남광북1길 1<br>법조타워 605호</dd></div>
         <div class="prow"><dt data-i18n="p_ct">연락처</dt><dd><a href="mailto:jeong@bmpartners.kr">jeong@bmpartners.kr</a></dd></div>
       </dl>
-    </div>
-
-    <div class="greeting rv">
-      <p data-i18n="greet_text" class="greeting-text">안녕하십니까, bmp 비엠파트너스를 찾아주셔서 감사합니다.<br>저희는 30년간 한국과 중국 현장을 오가며 쌓은 경험을 바탕으로, 컨설팅부터 유통·무역까지 고객사의 성장에 필요한 실행력을 제공합니다. 신뢰를 최우선 가치로 삼아, 앞으로도 고객과 함께 성장하는 파트너가 되겠습니다.</p>
-      <div class="greeting-sign">
-        <img src="data:image/png;base64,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" alt="bmp">
-        <span><b data-i18n="rep_name">정현우</b><em data-i18n="greet_role">비엠파트너스 대표</em></span>
+        </div>
       </div>
     </div>
   </div>
@@ -893,6 +1085,7 @@ html[data-lang="cn"] .ct-qr{display:block}
 <script>
 const I18N = {
   kr:{
+    ceo_lead: "bmp 비엠파트너스 대표 인사말",
     btn_contact: "제휴 문의",
     foot_base: "제주특별자치도 제주시",
     foot_next: "BMP China · 2026년 12월 설립 예정",
@@ -1050,6 +1243,7 @@ const I18N = {
     copy: "© 2026 bm partners (비엠파트너스). All rights reserved."
   },
   en:{
+    ceo_lead: "A word from the CEO of bm partners",
     btn_contact: "Partner With Us",
     foot_base: "Jeju-si, Jeju, Korea",
     foot_next: "BMP China · Planned for Dec. 2026",
@@ -1207,6 +1401,7 @@ const I18N = {
     copy: "© 2026 bm partners. All rights reserved."
   },
   cn:{
+    ceo_lead: "bm partners 创始人寄语",
     btn_contact: "合作咨询",
     foot_base: "济州特别自治道济州市",
     foot_next: "BMP China · 预计2026年12月成立",
